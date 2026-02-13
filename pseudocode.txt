@@ -1,0 +1,37 @@
+Algorithm: Decision_Tree_Classifier
+Input: Training dataset X, Class labels y
+Output: Trained Decision Tree model
+
+1. Read input feature matrix X and target labels y
+
+2. Initialize Decision Tree model
+       criterion ← "entropy"
+
+3. Train the model:
+       BuildTree(X, y)
+
+4. Function BuildTree(X, y):
+       If all samples in y belong to the same class:
+            Return leaf node with that class
+
+       If no feature remains:
+            Return leaf node with majority class
+
+       For each feature f in X:
+            Compute Entropy(f)
+            Compute Information Gain(f)
+
+       Select feature with maximum Information Gain
+
+       Split dataset based on selected feature
+
+       For each subset created:
+            Recursively call BuildTree(subset)
+
+       Return decision node
+
+5. Store the constructed tree model
+
+6. Visualize the tree with feature names and class labels
+
+7. Return trained Decision Tree
